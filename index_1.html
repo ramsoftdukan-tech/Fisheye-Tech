@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>World of Organic | Your Daily Source for Organic Living & Wellness</title>
+  <meta name="description" content="World of Organic — a curated web portal bringing you periodically updated content on organic living, natural wellness, sustainable food and conscious lifestyle." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #15803d;
+      --green-dark: #166534;
+      --green-light: #ecfdf5;
+      --leaf: #22c55e;
+      --text: #1c1917;
+      --muted: #6b7280;
+      --border: #e7e5e4;
+      --white: #ffffff;
+      --bg: #fafaf9;
+      --accent: #ca8a04;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px;
+    }
+
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .nav-logo::before {
+      content: '🌿';
+      font-size: 1.15rem;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 0.9rem; }
+
+    .nav-phone { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    .btn-call {
+      background: var(--green);
+      color: var(--white);
+      padding: 0.45rem 1.05rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-call:hover { background: var(--green-dark); }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 4rem 5% 3.2rem;
+      max-width: 760px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--green-light);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.85rem;
+      border-radius: 20px;
+      margin-bottom: 1.3rem;
+    }
+    .hero-tag::before { content: '🌱'; font-size: 0.8rem; }
+
+    #hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.8px;
+      margin-bottom: 1.1rem;
+    }
+    #hero h1 em {
+      font-style: italic;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    #hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.75;
+      max-width: 540px;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-btns { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+      padding: 0.65rem 1.4rem;
+      border-radius: 7px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 1.4rem;
+      border-radius: 7px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+
+    /* ── SECTIONS ── */
+    section { padding: 3.5rem 5%; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 500px;
+      margin-bottom: 2.2rem;
+    }
+
+    /* ── SERVICES (What we cover) ── */
+    #services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.7rem 1.4rem;
+      transition: box-shadow 0.25s, transform 0.2s, border-color 0.2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 6px 22px rgba(21, 128, 61, 0.08);
+      transform: translateY(-3px);
+      border-color: #d6f5e0;
+    }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      background: var(--green-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-left h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.8rem;
+      line-height: 1.2;
+    }
+
+    .about-left > p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.88rem; color: var(--text);
+    }
+
+    .check-list li::before {
+      content: '✓';
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    /* Biz Card */
+    .biz-card {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      border-radius: 14px;
+      padding: 1.9rem;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    .biz-card::after {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .biz-card-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 1.4rem;
+      position: relative;
+    }
+
+    .biz-row { margin-bottom: 1.1rem; position: relative; }
+    .biz-row:last-child { margin-bottom: 0; }
+
+    .biz-key {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 0.22rem;
+    }
+
+    .biz-val { font-size: 0.92rem; font-weight: 600; }
+
+    .biz-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border-radius: 4px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+
+    .contact-lead {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .contact-items { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+
+    .contact-icon-wrap {
+      width: 42px; height: 42px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      color: var(--green);
+    }
+
+    .contact-item-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-item-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .contact-item-val a { color: var(--green); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0c1410;
+      color: #9ca3af;
+      padding: 3rem 5% 1.4rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 2rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .footer-brand-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .footer-brand-name::before { content: '🌿'; font-size: 1rem; }
+
+    .footer-brand p {
+      font-size: 0.8rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h5 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col ul li a {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--leaf); }
+
+    .footer-contact-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .footer-contact-list p { font-size: 0.8rem; line-height: 1.5; word-break: break-word; }
+
+    .footer-bottom {
+      border-top: 1px solid #1f2922;
+      padding-top: 1.2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.6rem;
+    }
+
+    .footer-bottom p { font-size: 0.76rem; color: #6b7280; }
+
+    .footer-bottom-links { display: flex; gap: 1.1rem; list-style: none; }
+    .footer-bottom-links a {
+      font-size: 0.76rem;
+      color: #6b7280;
+      transition: color 0.2s;
+    }
+    .footer-bottom-links a:hover { color: var(--leaf); }
+
+    /* ── DIVIDER ── */
+    .divider { height: 1px; background: var(--border); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      #hero { padding: 2.2rem 5%; }
+      .services-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">World of Organic</div>
+    <div class="nav-right">
+      <span class="nav-phone">+91 6398203317</span>
+      <a href="tel:+916398203317" class="btn-call">Call Us</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">Organic Living · Updated Daily</div>
+    <h1>Your daily window into <em>organic living</em> &amp; conscious wellness.</h1>
+    <p>World of Organic is a curated web portal bringing you fresh, periodically updated content on organic food, natural remedies, sustainable lifestyle and mindful wellness — all in one place.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Content</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICES / WHAT WE COVER -->
+  <section id="services">
+    <div class="section-label">What We Cover</div>
+    <h2 class="section-title">Stories &amp; guides, freshly served</h2>
+    <p class="section-sub">A growing library of articles, guides and resources — updated regularly to keep you informed about the organic way of life.</p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🥗</div>
+        <h3>Organic Food &amp; Nutrition</h3>
+        <p>Seasonal recipes, ingredient guides and the truth behind labels — what's really organic and what isn't.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌿</div>
+        <h3>Natural Wellness</h3>
+        <p>Time-tested home remedies, Ayurvedic insights and gentle approaches to everyday health.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">♻️</div>
+        <h3>Sustainable Lifestyle</h3>
+        <p>Practical tips on low-waste living, eco-friendly swaps and building a greener home routine.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌾</div>
+        <h3>Farm &amp; Garden</h3>
+        <p>Backyard organic gardening, composting basics and stories from farmers leading the change.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+
+      <div class="about-left reveal">
+        <div class="section-label">About Us</div>
+        <h2>A small media venture<br>with a big green idea.</h2>
+        <p>World of Organic is operated by <strong>Fisheye Tech (OPC) Pvt Ltd</strong> — a Noida-based micro enterprise officially registered under India's MSME framework. We publish trustworthy, well-researched content for readers who want to live a little more naturally, every day.</p>
+        <ul class="check-list">
+          <li>Officially recognised under the MSME Ministry, Govt. of India</li>
+          <li>Periodically updated articles, guides &amp; curated stories</li>
+          <li>Transparent editorial — sources cited, no clickbait</li>
+          <li>Built &amp; operated from Noida, serving readers across India</li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="biz-card">
+          <div class="biz-card-title">Business Details</div>
+          <div class="biz-row">
+            <div class="biz-key">Enterprise</div>
+            <div class="biz-val">Fisheye Tech (OPC) Pvt Ltd</div>
+          </div>
+          <div class="biz-row">
+            <div class="biz-key">Unit</div>
+            <div class="biz-val">World of Organic</div>
+          </div>
+          <div class="biz-row">
+            <div class="biz-key">Type</div>
+            <div class="biz-val"><span class="biz-badge">Micro Enterprise · Services</span></div>
+          </div>
+          <div class="biz-row">
+            <div class="biz-key">Udyam Reg. No.</div>
+            <div class="biz-val">UDYAM-UP-28-0219472</div>
+          </div>
+          <div class="biz-row">
+            <div class="biz-key">NIC Code</div>
+            <div class="biz-val">63122 · Web Portals</div>
+          </div>
+          <div class="biz-row">
+            <div class="biz-key">Location</div>
+            <div class="biz-val">Noida, Uttar Pradesh</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="contact-lead">Story tip, collaboration idea, or feedback on something we published? We'd love to hear from you.</p>
+
+    <div class="contact-items">
+      <div class="contact-item reveal">
+        <div class="contact-icon-wrap">📞</div>
+        <div>
+          <div class="contact-item-label">Phone</div>
+          <div class="contact-item-val"><a href="tel:+916398203317">+91 6398203317</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon-wrap">✉️</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val"><a href="mailto:mail.thewoo@gmail.com">mail.thewoo@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon-wrap">📍</div>
+        <div>
+          <div class="contact-item-label">Registered Address</div>
+          <div class="contact-item-val">
+            Plot No 17, NX-One Avenue, T3, B-808,<br>
+            Techzone 4 Road, Bisrakh, Noida,<br>
+            Gautam Buddha Nagar, Uttar Pradesh<br>
+            India — Pin 201306
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-brand-name">World of Organic</div>
+        <p>A curated web portal on organic living, natural wellness &amp; sustainable lifestyle — operated by Fisheye Tech (OPC) Pvt Ltd.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#services">What We Cover</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Editorial Policy</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <div class="footer-contact-list">
+          <p>+91 6398203317</p>
+          <p>mail.thewoo@gmail.com</p>
+          <p>UDYAM-UP-28-0219472</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fisheye Tech (OPC) Pvt Ltd · World of Organic. All rights reserved.</p>
+      <ul class="footer-bottom-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+
+</body>
+</html>
